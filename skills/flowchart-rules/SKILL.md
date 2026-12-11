@@ -37,9 +37,10 @@ given in heads so they survive scaling.
    A channel between or beside cards therefore needs 2 × clearance of free width before a
    line may run through it; a narrower corridor is not a channel. Clearance does not
    apply to an edge's own endpoints, touching the node it connects to is the point.
-5. **Minimum gap between two cards, and between two containers or lanes, = 2 heads** as
-   the absolute floor (2026-09-02). A gap that must HOST an edge or a routing channel
-   needs more: clearance + line + clearance ≈ 36 px at 1:1. Otherwise the arrow between
+5. **Minimum gap between two sibling cards, and between two sibling containers or lanes,
+   = 1.5 heads (12 px)** as the absolute floor (2026-09-02; lowered from 2 heads on
+   2026-10-01: diagrams with 12–14 px rows read fine). A gap that must HOST an edge or a
+   routing channel needs more: clearance + line + clearance ≈ 36 px at 1:1. Otherwise the arrow between
    the two cannot render properly (the squashed band-to-lane stub was the incident).
 6. **The same 2-head floor applies between a card and the container it sits IN — on ALL
    FOUR sides** (2026-09-09). Left and right get checked because that is where the eye
@@ -136,10 +137,21 @@ given in heads so they survive scaling.
 2. **Screenshot-verify EVERY iteration.** Render the real artifact (Playwright against
    the served page or file://), READ the screenshot, fix collisions and overlaps, shoot
    again. A hand-built SVG is never done until a rendered screenshot was inspected.
-   Crop-zoom crowded regions.
+   Crop-zoom crowded regions. A fit check in one headless Chromium is not a fit claim: a
+   server's headless browser has one font, one theme and no zoom, other browsers render
+   text 10 to 20 % wider. Before saying fixed-size boxes fit, run four stress modes:
+   normal, fallback font, text 15 % wider, dark theme, each for every state/frame.
 3. **Hand-authored inline SVG beats diagram libraries** when exact geometry carries
    meaning (mermaid cannot guarantee lane order or segment lengths). For GitHub READMEs,
-   export the SVG with an explicit dark background card so it reads on both themes.
+   export the SVG with an explicit dark background card so it reads on both themes. A
+   hand-drawn SVG saved as an image beside a docs page does not follow the theme (a
+   dark-ground drawing sits as a dark block on a light page). Mermaid can carry a custom
+   look: set the font in `mermaid.initialize({fontFamily})` BEFORE rendering, colour via
+   CSS vars on the SVG (needs `!important` against the id-scoped stylesheet) or
+   `themeVariables`, number badges as `<span class='num'>1</span>` in labels (they survive
+   `securityLevel: "strict"`). It has no legend construct: put the legend as page markup
+   below. Use Mermaid when geometry carries no meaning; hand-draw only when lane order,
+   routing or clearance IS the message.
 4. **Rendering a library diagram (mermaid etc.) that cannot meet the binding rules is a
    hint, not an excuse:** rebuild it by hand when the diagram matters; keep the original
    source collapsible next to it so nothing the author wrote gets lost.
