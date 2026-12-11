@@ -1,6 +1,6 @@
 ---
 name: flowchart-rules
-description: Layout rules for flowcharts and architecture diagrams (inline SVG, mermaid, any medium) - orthogonal arrow routing, minimum segment lengths, anchor slots by edge count, clearance and gap minimums (card-to-container on all four sides), node interior (badge + label arrangement, true vertical centring), lane structure, captions as numbered lists, screenshot verification loop. Load BEFORE drawing OR editing any flowchart/diagram, and when iterating on one after feedback. Triggers on "Flowchart", "Diagramm", "flow chart", "draw the architecture", diagram requests in reports/READMEs/artifacts.
+description: Layout rules for flowcharts and architecture diagrams (inline SVG, mermaid, any medium) - orthogonal arrow routing, minimum segment lengths, anchor slots by edge count, clearance and gap minimums (card-to-container on all four sides), node interior (badge + label arrangement, true vertical centering), lane structure, captions as numbered lists, screenshot verification loop. Load BEFORE drawing OR editing any flowchart/diagram, and when iterating on one after feedback. Triggers on "Flowchart", "Diagramm", "flow chart", "draw the architecture", diagram requests in reports/READMEs/artifacts.
 ---
 
 # Flowchart Rules
@@ -42,11 +42,11 @@ given in heads so they survive scaling.
    2026-10-01: diagrams with 12–14 px rows read fine). A gap that must HOST an edge or a
    routing channel needs more: clearance + line + clearance ≈ 36 px at 1:1. Otherwise the arrow between
    the two cannot render properly (the squashed band-to-lane stub was the incident).
-6. **The same 2-head floor applies between a card and the container it sits IN — on ALL
+6. **The same 2-head floor applies between a card and the container it sits IN, on ALL
    FOUR sides** (2026-09-09). Left and right get checked because that is where the eye
    starts; **the bottom is the one that gets forgotten**, and a card sitting 10 px above
    its lane's floor reads as falling out of it. Padding may be asymmetric (a lane with a
-   title column often has more room at the top) — 2 heads is the floor, not the target.
+   title column often has more room at the top); 2 heads is the floor, not the target.
    Check it numerically for every card, never by eye: `card.y − lane.y`,
    `(lane.y + lane.h) − (card.y + card.h)`, and the same pair horizontally.
 
@@ -78,21 +78,21 @@ given in heads so they survive scaling.
 
 ## Node interior (binding, 2026-09-09)
 
-1. **A label alone is centered in its node — horizontally AND vertically.** Not "roughly",
+1. **A label alone is centered in its node, horizontally AND vertically.** Not "roughly",
    not "near enough": a label a few pixels off center is the most visible defect a diagram
    can have, and the reader feels it without being able to name it.
 2. **Vertical centering is measured on the text's VISUAL center, never on a baseline.**
    A baseline sits below the ink. For n lines of font-size `s` at leading `L`, centered on
    `cy`, the baselines are
    `y_k = cy + 0.35·s − L·(n−1)/2 + k·L`, for k = 0 … n−1.
-   Example — 3 lines of 11.5 px at leading 14 in a box whose center is y = 130: baselines
+   Example: 3 lines of 11.5 px at leading 14 in a box whose center is y = 130: baselines
    120 / 134 / 148, not 127 / 141 / 155, which is a full half-line low. SVG has no vertical
    auto-centering, so this arithmetic IS the job; in HTML/CSS use flex centering instead.
 3. **A node that also carries a step badge picks ONE of two arrangements and keeps it for
    every node in the diagram:**
-   - **stacked** — badge above the label, both horizontally centered on the node's
+   - **stacked**: badge above the label, both horizontally centered on the node's
      vertical axis; or
-   - **side by side** — badge in a left gutter, badge and label both vertically centered on
+   - **side by side**: badge in a left gutter, badge and label both vertically centered on
      the node's middle line, the label horizontally centered in the space that is left.
 
    A badge parked in a corner while the label floats somewhere else is a layout bug, not a
@@ -101,7 +101,7 @@ given in heads so they survive scaling.
 4. **Make the node fit the arrangement, not the other way round.** Side by side needs
    `padding + badge + gap + longest line + padding`; stacked needs
    `padding + badge + gap + n·L + padding`. If it does not fit, **widen or heighten the
-   node** — never shrink the type below the diagram's base size, never fall back to the
+   node**; never shrink the type below the diagram's base size, never fall back to the
    corner. Resizing a row of nodes moves every edge anchor hanging off them, so recompute
    the anchors (rule 3) instead of nudging them by eye.
 
@@ -122,7 +122,7 @@ given in heads so they survive scaling.
   replaces a paragraph.
 - **≤ 2–3 edge encodings** (e.g. solid = action, dashed = file I/O, thick = manual human
   act) plus a legend in the caption. Numbered step badges on the nodes or edges.
-- **The caption walks the numbers as a LIST — one row per badge**, the number in its own
+- **The caption walks the numbers as a LIST, one row per badge**, the number in its own
   left column like a bullet (2026-09-09). A running sentence-chain makes the reader
   hunt through prose for the number they are looking at; a list lets them jump to it. The
   legend of encodings stays as one line above the list.
@@ -146,7 +146,7 @@ given in heads so they survive scaling.
    export the SVG with an explicit dark background card so it reads on both themes. A
    hand-drawn SVG saved as an image beside a docs page does not follow the theme (a
    dark-ground drawing sits as a dark block on a light page). Mermaid can carry a custom
-   look: set the font in `mermaid.initialize({fontFamily})` BEFORE rendering, colour via
+   look: set the font in `mermaid.initialize({fontFamily})` BEFORE rendering, color via
    CSS vars on the SVG (needs `!important` against the id-scoped stylesheet) or
    `themeVariables`, number badges as `<span class='num'>1</span>` in labels (they survive
    `securityLevel: "strict"`). It has no legend construct: put the legend as page markup
